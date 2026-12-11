@@ -1,0 +1,69 @@
+/* Wonder Lab Library — Design Tokens
+   Warm Tactile Makerspace: kraft paper & cream studio canvas,
+   bright primary category accents, Fredoka + Nunito early-reader typography. */
+
+:root {
+  /* Studio surfaces */
+  --bg-canvas: #FAF5EB;
+  --bg-kraft: #F1E6D2;
+  --bg-kraft-deep: #E6D7BC;
+  --bg-surface: #FFFDF9;
+  --bg-muted-card: #F3EDE2;
+
+  /* Ink & borders (WCAG AA compliant) */
+  --ink-primary: #2B241E;
+  --ink-secondary: #5C5044;
+  --ink-muted: #6F6357;
+  --border-soft: #E3D6C0;
+  --border-strong: #CBB99B;
+
+  /* Primary makerspace category accents */
+  --accent-teal: #1E96A8;
+  --accent-teal-dark: #157483;
+  --accent-teal-soft: #E3F4F7;
+
+  --accent-coral: #E05240;
+  --accent-coral-dark: #BC3C2C;
+  --accent-coral-soft: #FDECE9;
+
+  --accent-green: #2F8E5B;
+  --accent-green-dark: #226D45;
+  --accent-green-soft: #E6F6ED;
+
+  --accent-gold: #D99200;
+  --accent-gold-dark: #946200;
+  --accent-gold-soft: #FFF4D6;
+
+  /* Semantic state tokens */
+  --state-teacher-bg: #FDEAE6;
+  --state-teacher-ink: #A63022;
+  --state-rare-bg: #FFF3D1;
+  --state-rare-ink: #8C5800;
+  --state-out-bg: #EAE4DA;
+  --state-out-ink: #5A534B;
+
+  /* Typography — 2 families, 3 body sizes */
+  --font-display: 'Fredoka', 'Arial Rounded MT Bold', 'SF Pro Rounded', ui-rounded, system-ui, sans-serif;
+  --font-body: 'Nunito', 'SF Pro Rounded', ui-rounded, -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --text-heading: 1.25rem;   /* 20px — section & card titles */
+  --text-body: 1rem;         /* 16px — body copy, buttons, inputs */
+  --text-sm: 0.875rem;       /* 14px — captions, status notes (always >= 14px) */
+
+  /* Radii & touch targets */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+  --tap-min: 48px;
+
+  /* Layered paper-craft shadows */
+  --shadow-card: 0 2px 0 rgba(43, 36, 30, 0.08), 0 6px 16px rgba(84, 62, 34, 0.07);
+  --shadow-card-hover: 0 4px 0 rgba(43, 36, 30, 0.11), 0 12px 24px rgba(84, 62, 34, 0.11);
+  --shadow-floating: 0 10px 30px rgba(43, 36, 30, 0.16);
+
+  /* Motion */
+  --ease-snappy: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 160ms;
+  --dur-med: 220ms;
+}

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Wonder Lab Library</title>
+  <meta name="description" content="Explore Wonder Lab materials, tools, and connectors to plan your next build!" />
+
+  <!-- iPad Home Screen PWA Shortcut Metadata -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Wonder Lab" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="theme-color" content="#FAF5EB" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png" />
+
+  <!-- Friendly early-reader typography (2 families: Fredoka + Nunito) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/app.css" />
+  <link rel="stylesheet" href="styles/print.css" media="print" />
+
+  <!-- Optional SheetJS CDN for extended Excel formats; built-in zero-dependency .xlsx engine runs automatically if offline -->
+  <script defer src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="brand-lockup">
+        <img
+          src="assets/icons/icon-192.png"
+          alt="Wonder Lab Library icon"
+          class="brand-icon"
+          width="48"
+          height="48"
+        />
+        <div>
+          <h1 class="brand-title">Wonder Lab Library</h1>
+          <p class="brand-subtitle">Pick supplies for your design plan</p>
+        </div>
+      </div>
+
+      <div class="search-wrap" role="search">
+        <span class="search-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7" />
+            <line x1="20" y1="20" x2="16.2" y2="16.2" />
+          </svg>
+        </span>
+        <label for="search-input" class="sr-only">Search supplies</label>
+        <input
+          type="search"
+          id="search-input"
+          class="search-input"
+          placeholder="Search tape, cardboard, scissors..."
+          autocomplete="off"
+        />
+        <button type="button" id="search-clear" class="search-clear" hidden aria-label="Clear search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="masthead-actions">
+        <button type="button" class="btn-new-student" data-action="open-reset">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+            <path d="M3 3v5h5" />
+          </svg>
+          New Student
+        </button>
+        <button type="button" class="btn-teacher-gear" data-action="open-teacher" aria-label="Teacher inventory settings" title="Teacher Inventory">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09c-.66 0-1.25.4-1.51 1Z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <div id="spotlight-mount"></div>
+    <div id="filters-mount"></div>
+    <section id="catalog-mount" aria-live="polite"></section>
+  </main>
+
+  <aside class="basket-dock" aria-label="My Wonder Basket">
+    <div id="basket-mount"></div>
+  </aside>
+
+  <div id="plan-backdrop" class="modal-backdrop" hidden></div>
+  <div id="reset-backdrop" class="modal-backdrop" hidden></div>
+  <div id="teacher-backdrop" class="drawer-backdrop" hidden></div>
+
+  <div id="toast-banner" class="toast-banner" role="status" aria-live="polite" hidden></div>
+
+  <!-- Dedicated printable plan sheet (rendered only during AirPrint / window.print) -->
+  <div id="print-root" aria-hidden="true"></div>
+
+  <script defer src="src/wonder-lab-bundle.js"></script>
+</body>
+</html>
